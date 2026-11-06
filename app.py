@@ -54,6 +54,19 @@ Weiter unten: 🔬 **Messreihen** (Exponent und Untergrenze, Wachstum des größ
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wachstumsmodelle-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Netz wächst Schritt für Schritt: Jeder neue Knoten verbindet sich mit einigen schon vorhandenen. Die Frage ist, mit welchen. Wählt er zufällig, haben am Ende alle Knoten ähnlich viele Verbindungen. Bevorzugt er Knoten, die schon viele Verbindungen haben (**bevorzugte Anbindung**), entstehen **Hubs**: wenige Knoten mit sehr vielen Verbindungen und viele mit wenigen.
+
+Die Demo verändert diese Regel: schwächer, stärker (**überlinear**), mit **Alterung** (alte Knoten verlieren ihren Vorsprung) und mit **Fitness** (manche Knoten sind von Natur aus anziehender). Sie zeigt, wie groß der größte Hub wird und welchen Kennwert, den **Exponenten**, die Verteilung hat. Der Exponent lässt sich aus einem endlichen Netz nicht einfach ablesen, weil die Schätzung davon abhängt, ab welcher Verbindungszahl man zählt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wachstumsmodelle-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So wächst ein Netz", expanded=True):
     st.markdown(
         """
@@ -168,6 +181,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wachstumsmodelle-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Wachstumsregel: Ein neuer Knoten wählt $m$ bestehende Knoten, jeden mit Wahrscheinlichkeit proportional zu einem Gewicht, das vom Grad abhängt. Gesucht ist die Gradverteilung des Netzes mit $n$ Knoten und die Größe des größten Hubs.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$, $m$ | Zahl der Knoten bzw. der Verbindungen, mit denen sich jeder neue Knoten anbindet |
+| $k_i$ | Grad von Knoten $i$ (Zahl seiner Verbindungen) |
+| $t_i$ | Ankunftszeit von Knoten $i$ |
+| $a$ | Exponent der Anbindung: 0 Zufall, 1 linear, über 1 überlinear |
+| $A_0$ | Anfangsattraktivität, wird zum Grad addiert |
+| $\nu$ | Stärke der Alterung |
+| $\eta_i$ | Fitness von Knoten $i$ (1 ohne Fitness) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wachstumsmodelle-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben ist die Wachstumsregel; gesucht ist die Gradverteilung des Netzes mit $n$ Knoten.
