@@ -45,7 +45,7 @@ with st.container(key="kopf"):
     st.title("🌱 Wachstumsmodelle – was erzeugt Hubs?")
 st.markdown(
     """
-Reale Netze haben **Hubs**: wenige Knoten mit sehr vielen Kanten. Wie entstehen sie? Die einfachste Erklärung ist die **bevorzugte Anbindung**: Ein Netz wächst Knoten für Knoten, und jeder neue Knoten verbindet sich bevorzugt
+Reale Netze haben **Hubs**: wenige Knoten mit sehr vielen Kanten. Wie entstehen sie? Die einfachste Erklärung ist die **bevorzugte Anbindung** (englisch Preferential Attachment): Ein Netz wächst Knoten für Knoten, und jeder neue Knoten verbindet sich bevorzugt
 mit Knoten, die schon viele Kanten haben (Barabási und Albert). Die Demo lässt das Netz wachsen und verändert die Regel: Zufallsanbindung ganz ohne Bevorzugung, **unter- und überlineare** Bevorzugung,
 **Alterung** (alte Knoten verlieren ihren Vorsprung) und **Fitness** (Neulinge mit hoher Eignung holen auf). Sie zeigt, was daraus für die Gradverteilung, den **größten Grad** und den **Exponenten** des Potenzgesetzes folgt,
 und warum sich der Exponent aus Daten nicht einfach ablesen lässt. Drittes Stück der Linie „Netzmodelle“; es erklärt, woher die Gradfolgen des Konfigurationsmodells kommen können.

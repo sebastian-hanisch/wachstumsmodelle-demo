@@ -8,7 +8,7 @@ Drittes Stück der **Netzmodelle-Linie** (Graphentheorie) in der „Konzepte“-
 (Netze zu vorgegebenen Graden): das Konfigurationsmodell würfelt Netze zu einer gegebenen Gradfolge, **woher** eine Gradfolge mit Hubs kommen kann, zeigt dieses Stück. Die Linie erzeugt Netze aus Zufallsmodellen und prüft sie gegen die Theorie, während
 die Linie „Netzwerkanalyse“ ein gegebenes Netz vermisst.
 
-Die Demo lässt ein Netz Knoten für Knoten wachsen: jeder neue Knoten wählt m verschiedene Ziele mit einem Gewicht, das vom Grad des Ziels abhängt (**bevorzugte Anbindung**, Barabási und Albert), und verändert die Regel:
+Die Demo lässt ein Netz Knoten für Knoten wachsen: jeder neue Knoten wählt m verschiedene Ziele mit einem Gewicht, das vom Grad des Ziels abhängt (**bevorzugte Anbindung**, englisch Preferential Attachment; Barabási und Albert), und verändert die Regel:
 Zufallsanbindung ohne Bevorzugung, unter- und **überlineare** Bevorzugung, anfängliche Attraktivität, **Alterung** und **Fitness**. Sie zeigt Gradverteilung, größten Grad und den geschätzten Exponenten gegen die Theorie.
 `networkx` und `scipy` kommen nur als Gegenproben in die Tests.
 
@@ -94,7 +94,7 @@ von Zufalls-Seed zu Zufalls-Seed). **Die Zufallszahlen eines `numpy`-Generators 
 
 ## Bewusst nicht umgesetzt
 
-- **Anpassungsprüfung des Potenzgesetzes** (Kolmogorov–Smirnov-Abstand mit Wahl von kmin nach Clauset, Shalizi und Newman): würde die Abhängigkeit von kmin ersetzen, ist ein eigenes Stück.
+- **Anpassungsprüfung des Potenzgesetzes** (Kolmogorov–Smirnov-Abstand mit Wahl von kmin nach Clauset, Shalizi und Newman, Güte per semiparametrischem Bootstrap): würde die Abhängigkeit von kmin ersetzen, ist ein eigenes Stück.
 - **Kopieren und Triadenschluss** (Wachstum mit hohem Clustering): eigene Folgemodelle der Linie, hier nur die Gradregel.
 - **Gerichtete Netze und Zitationsnetze** (alte Knoten zitieren nicht neue): andere Gradverteilung (Eingrad), nicht Teil dieser Demo.
 - **Anpassung an reale Gradfolgen:** gehört zur Netzwerkanalyse.
