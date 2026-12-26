@@ -202,16 +202,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist die Wachstumsregel; gesucht ist die Gradverteilung des Netzes mit $n$ Knoten.
-
-| Symbol | Bedeutung |
-|---|---|
-| $m$ | Zahl der Kanten, mit denen sich jeder neue Knoten verbindet |
-| $k_i$ | Grad von Knoten $i$ |
-| $t_i$ | Ankunftszeit von Knoten $i$ |
-| $a, A_0, \nu$ | Exponent, Anfangsattraktivität, Alterung |
-| $\eta_i$ | Fitness von Knoten $i$ (1 ohne Fitness) |
-
 **Regel.** Ein neuer Knoten, der zur Zeit $t$ eintrifft, wählt einen bestehenden Knoten $i$ mit Wahrscheinlichkeit proportional zu
 
 $$w_i = (k_i + A_0)^{a} \, (t - t_i + 1)^{-\nu} \, \eta_i.$$
@@ -228,11 +218,18 @@ $$P(k) = \frac{1}{m+1} \left( \frac{m}{m+1} \right)^{k-m}.$$
 
 **Anfangsattraktivität.** Bei $a = 1$ und $A_0 > 0$ ist der Exponent $3 + A_0 / m$.
 
-**Überlinear** ($a > 1$). Ein einziger Knoten (bei $m = 1$) bzw. wenige Knoten (bei $m \ge 2$) ziehen einen großen Anteil aller Kanten an sich (Krapivsky, Redner, Leyvraz); bei $m = 2$ halten die zwei größten Hubs zusammen 29 bis 39 % der Kantenenden (n = 4 000 bis 10 000, mehrere Pläne). Ob der Anteil für $n \to \infty$ fest bleibt, prüft die Demo nicht: er wächst mit n.
+**Überlinear** ($a > 1$). Für $m = 1$ zeigen Krapivsky, Redner und Leyvraz (2000) im Grenzfall $n \to \infty$: ein einziger Knoten ist mit fast allen anderen verbunden, ab $a > 2$ bleiben daneben nur endlich viele Verbindungen. Bei endlichem $n$ ist sein Anteil kleiner. Für $m = 2$ und $a = 1{,}5$ misst die Demo: die zwei größten Knoten halten zusammen im Median der fünf festen Pläne 38 % ($n = 4\,000$) bzw. 43 % ($n = 10\,000$) der Kantenenden (einzelne Pläne 29 bis 44 %). Ob der Anteil für $n \to \infty$ fest bleibt, prüft die Demo nicht: im gemessenen Bereich wächst er mit $n$.
 
 **Exponent-Schätzer.** Für die Grade $k \ge k_{\min}$ ist $\hat\alpha = 1 + N \big/ \sum_i \ln\!\big(k_i / (k_{\min} - 1/2)\big)$.
 
-**Literatur** (aus dem Gedächtnis, nicht im Original geprüft): Barabási und Albert, *Emergence of scaling in random networks*, Science 286 (1999); Bianconi und Barabási, *Competition and multiscaling in evolving networks*, Europhysics Letters 54 (2001); Krapivsky, Redner und Leyvraz, *Connectivity of growing random networks*, Physical Review Letters 85 (2000); Dorogovtsev, Mendes und Samukhin, *Structure of growing networks with preferential linking*, Physical Review Letters 85 (2000).
+**Literatur** (gelesen in den arXiv-Fassungen).
+
+- Barabási und Albert: *Emergence of scaling in random networks*, Science 286, 509 (1999), arXiv:cond-mat/9910332.
+- Krapivsky, Redner und Leyvraz: *Connectivity of growing random networks*, Physical Review Letters 85, 4629 (2000), arXiv:cond-mat/0005139.
+- Dorogovtsev, Mendes und Samukhin: *Structure of growing networks with preferential linking*, Physical Review Letters 85, 4633 (2000), arXiv:cond-mat/0004434.
+- Dorogovtsev und Mendes: *Evolution of networks with aging of sites*, Physical Review E 62, 1842 (2000), arXiv:cond-mat/0001419.
+- Bianconi und Barabási: *Competition and multiscaling in evolving networks*, Europhysics Letters 54, 436 (2001), arXiv:cond-mat/0011029.
+- Clauset, Shalizi und Newman: *Power-law distributions in empirical data*, SIAM Review 51, 661 (2009), arXiv:0706.1062.
         """
     )
 

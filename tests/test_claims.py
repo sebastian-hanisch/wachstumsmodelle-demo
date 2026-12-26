@@ -4,12 +4,14 @@ Die Zufallszahlen eines numpy-Generators sind über Versionen nicht stabil: die 
 Die Theoriewerte sind exakt."""
 
 import math
+from statistics import median
 
 import pytest
 
 import wsm_algorithm as W
 import wsm_constants as C
 import wsm_evaluation as ev
+from wsm_scenario import Model, run_model
 
 
 @pytest.fixture(scope="module")
@@ -111,10 +113,32 @@ def test_the_kernel_series(kernel):
     assert share[1.0] < 0.02 and share[1.5] > 0.1
 
 
+def test_superlinear_second_node_and_top_two_share():
+    def run(n, m):
+        out = []
+        for seed in C.SWEEP_SEEDS:
+            deg = sorted(run_model(Model(n, m, 1.5), seed).deg, reverse=True)
+            out.append((deg[0] / sum(deg), deg[1] / deg[0], (deg[0] + deg[1]) / sum(deg)))
+        return [list(column) for column in zip(*out)]
+
+    for n, ratio, both in ((4000, 0.71, 0.38), (10000, 0.86, 0.43)):
+        _, ratios, sums = run(n, 2)
+        assert median(ratios) == pytest.approx(ratio, abs=0.06) and 0.30 < min(ratios) and max(ratios) < 0.99, n
+        assert median(sums) == pytest.approx(both, abs=0.03) and 0.26 < min(sums) and max(sums) < 0.47, n
+    shares, ratios, _ = run(4000, 1)
+    assert median(shares) == pytest.approx(0.45, abs=0.05) and median(ratios) == pytest.approx(0.02, abs=0.015) and max(ratios) < 0.55
+
+
+def test_the_hub_share_at_exponent_one_and_a_half_depends_on_m_and_n():
+    for n, m, expected in ((3000, 1, 0.44), (3000, 2, 0.204), (3000, 5, 0.07), (1000, 2, 0.179), (10000, 2, 0.221)):
+        assert ev.series_kernel((1.5,), n=n, m=m)[0]["share"] == pytest.approx(expected, abs=0.02), (n, m)
+
+
 def test_the_verdict_texts_match_the_series(exponent, hub, models, kernel):
     kind, text = ev.verdict_exponent(exponent, hub)
     assert kind == "info" and "α̂ = 2,58 ab Grad 3" in text and "ab Grad 40" in text
     kind, text = ev.verdict_models(list(models.values()))
     assert "21 %" in text or "20 %" in text or "22 %" in text
+    assert "im Median 71 % seines Grades" in text
     kind, text = ev.verdict_kernel(list(kernel.values()))
     assert "bei 2,0 25 %" in text and "bei 1,5 sind es 20 %" in text
